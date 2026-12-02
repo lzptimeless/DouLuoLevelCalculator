@@ -8,55 +8,73 @@
         Title="斗罗等级计算器" Height="700" Width="1400"
         FontSize="13"
         mc:Ignorable="d"
+        Background="{StaticResource WindowBackgroundBrush}"
+        FontFamily="Microsoft YaHei UI"
+        WindowStartupLocation="CenterScreen"
         d:DataContext="{d:DesignData Type=vm:MainViewModel, IsDesignTimeCreatable=False}">
-    <Grid>
+    <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"></RowDefinition>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Grid Margin="10">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="60"/>
-                <ColumnDefinition Width="60"/>
-                <ColumnDefinition Width="120"/>
-                <ColumnDefinition Width="60"/>
-                <ColumnDefinition Width="60"/>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="起始年龄" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-            <TextBox Grid.Row="1" x:Name="TxtInitAge" VerticalContentAlignment="Center" Margin="0,0,4,0" Height="25" VerticalAlignment="Bottom" Text="{Binding InitAge}"/>
-            <TextBlock Grid.Column="1" Text="起始等级" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-            <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtInitLevel" VerticalContentAlignment="Center" Margin="4,0" Height="25" VerticalAlignment="Bottom" Text="{Binding InitLevel}"/>
-            <TextBlock Grid.Column="2" Text="起始日期" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-            <DatePicker Grid.Row="1" Grid.Column="2" x:Name="DatePickerInitMs" Margin="4,0" VerticalContentAlignment="Center" VerticalAlignment="Bottom" Height="25" SelectedDate="{Binding InitDate}"/>
-            <TextBlock Grid.Column="3" Text="先天魂力" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-            <TextBox Grid.Row="1" Grid.Column="3" x:Name="TxtNaturalSp" VerticalContentAlignment="Center" Margin="4,0" Height="25" VerticalAlignment="Bottom" Text="{Binding NaturalSp}"/>
-            <TextBlock Grid.Column="4" Text="努力系数" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-            <TextBox Grid.Row="1" Grid.Column="4" x:Name="TxtSpeedRate"  VerticalContentAlignment="Center" Margin="4,0" Height="25" VerticalAlignment="Bottom" Text="{Binding Effort}"/>
-            <TextBlock Grid.Column="6" Text="人物" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-            <TextBlock Grid.Row="1" Grid.Column="6" Text="{Binding CharacterName}" VerticalAlignment="Center" Margin="20,0,0,0"/>
-            <StackPanel Grid.Row="1" Grid.Column="7" Orientation="Horizontal">
-                <Button x:Name="BtnCompute" Width="100" Height="30" Content="计算" HorizontalAlignment="Left" Margin="20,0,0,0" Command="{Binding ComputeCommand}"/>
-                <Button x:Name="BtnReset" Width="100" Height="30" Content="重置" HorizontalAlignment="Left" Margin="20,0,0,0" Command="{Binding ResetCommand}"/>
-                <Button x:Name="BtnImportCharacter" Width="100" Height="30" Content="导入人物配置" HorizontalAlignment="Left" Margin="20,0,0,0" Command="{Binding ImportCharacterConfigCommand}"/>
-                <Button x:Name="BtnExportCharacter" Width="100" Height="30" Content="导出人物配置" HorizontalAlignment="Left" Margin="20,0,0,0" Command="{Binding ExportCharacterConfigCommand}"/>
-                <Button x:Name="BtnSaveCharacter" Width="100" Height="30" Content="保存配置" HorizontalAlignment="Left" Margin="20,0,0,0" Command="{Binding SaveCommand}"/>
-            </StackPanel>
-        </Grid>
-        <DataGrid Grid.Row="1" ItemsSource="{Binding LevelStatuses}" AutoGenerateColumns="False" ClipboardCopyMode="IncludeHeader" CopyingRowClipboardContent="DataGrid_CopyingRowClipboardContent">
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,12">
+                    <TextBlock Text="人物：" FontSize="16" Foreground="{StaticResource LabelBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding CharacterName}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                </DockPanel>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="起始年龄" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox x:Name="TxtInitAge" Text="{Binding InitAge}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                        <TextBlock Text="起始等级" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox x:Name="TxtInitLevel" Text="{Binding InitLevel}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                        <TextBlock Text="起始日期" Style="{StaticResource FieldLabelStyle}"/>
+                        <DatePicker x:Name="DatePickerInitMs" SelectedDate="{Binding InitDate}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                        <TextBlock Text="先天魂力" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox x:Name="TxtNaturalSp" Text="{Binding NaturalSp}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4" Margin="0,0,10,0">
+                        <TextBlock Text="努力系数" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox x:Name="TxtSpeedRate" Text="{Binding Effort}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                        <Button x:Name="BtnCompute" Content="计算" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ComputeCommand}"/>
+                        <Button x:Name="BtnReset" Content="重置" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ResetCommand}"/>
+                        <Button x:Name="BtnImportCharacter" Content="导入人物配置" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ImportCharacterConfigCommand}"/>
+                        <Button x:Name="BtnExportCharacter" Content="导出人物配置" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ExportCharacterConfigCommand}"/>
+                        <Button x:Name="BtnSaveCharacter" Content="保存配置" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SaveCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="0">
+        <DataGrid ItemsSource="{Binding LevelStatuses}" AutoGenerateColumns="False" ClipboardCopyMode="IncludeHeader" CopyingRowClipboardContent="DataGrid_CopyingRowClipboardContent" Margin="1">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="等级" IsReadOnly="True" Binding="{Binding Level, StringFormat={}{0}级}"/>
                 <DataGridTextColumn Header="日期" IsReadOnly="True" Binding="{Binding Date, StringFormat={}{0:yyyy年MM月dd日}}"/>
                 <DataGridTextColumn Header="年龄" IsReadOnly="True" Binding="{Binding Age, StringFormat={}{0}岁}"/>
                 <DataGridTextColumn Binding="{Binding SoulCircle, StringFormat={}{0}年}" Foreground="ForestGreen">
                     <DataGridTextColumn.Header>
-                        <TextBlock Text="魂环数值" ToolTip="大部分魂师第一魂环可以吸收423年以下，第二魂环可以吸收764年以下，第三魂环可以吸收1760年以下，第四魂环可以吸收5000年以下，第五魂环可以吸收1万2千年以下，第六魂环可以吸收2万年以下，第七魂环可以吸收5万年以下，第八魂环可以吸收大部分万年魂环"
+                        <TextBlock Text="魂环数值" ToolTip="大部分魂师：&#x0a;第一魂环可以吸收423年以下&#x0a;第二魂环可以吸收764年以下&#x0a;第三魂环可以吸收1760年以下&#x0a;第四魂环可以吸收5000年以下&#x0a;第五魂环可以吸收1万2千年以下&#x0a;第六魂环可以吸收2万年以下&#x0a;第七魂环可以吸收5万年以下&#x0a;第八魂环可以吸收大部分万年魂环"
                                    Foreground="ForestGreen"/>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
@@ -86,5 +104,6 @@
                 <DataGridTextColumn Header="备注" Binding="{Binding Comments}" MinWidth="200"/>
             </DataGrid.Columns>
         </DataGrid>
+        </Border>
     </Grid>
 </Window>
