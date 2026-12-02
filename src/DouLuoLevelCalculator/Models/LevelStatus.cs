@@ -1,4 +1,4 @@
-﻿using Prism.Mvvm;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +11,7 @@ namespace DouLuoLevelCalculator.Models
     /// <summary>
     /// 修炼中的一个阶段
     /// </summary>
-    public class LevelStatus : BindableBase
+    public class LevelStatus : ObservableObject
     {
         #region properties
         private DateTime _date;

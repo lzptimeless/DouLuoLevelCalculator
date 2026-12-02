@@ -1,7 +1,7 @@
 ﻿using DouLuoLevelCalculator.Models;
 using Microsoft.Win32;
-using Prism.Commands;
-using Prism.Mvvm;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -15,7 +15,7 @@ using System.Windows.Controls.Ribbon;
 
 namespace DouLuoLevelCalculator.ViewModels
 {
-    public class MainViewModel : BindableBase
+    public class MainViewModel : ObservableObject
     {
         #region properties
         private int _initAge = 6;
@@ -88,68 +88,68 @@ namespace DouLuoLevelCalculator.ViewModels
         #endregion
 
         #region commands
-        private DelegateCommand? _computeCommand;
+        private RelayCommand? _computeCommand;
         /// <summary>
         /// 刷新等级提升步骤
         /// </summary>
-        public DelegateCommand ComputeCommand
+        public RelayCommand ComputeCommand
         {
             get
             {
-                _computeCommand ??= new DelegateCommand(Compute);
+                _computeCommand ??= new RelayCommand(Compute);
 
                 return _computeCommand;
             }
         }
 
-        private DelegateCommand? _resetCommand;
+        private RelayCommand? _resetCommand;
         /// <summary>
         /// 重置数据
         /// </summary>
-        public DelegateCommand ResetCommand
+        public RelayCommand ResetCommand
         {
             get
             {
-                _resetCommand ??= new DelegateCommand(Reset);
+                _resetCommand ??= new RelayCommand(Reset);
                 return _resetCommand;
             }
         }
 
-        private DelegateCommand? _importCharacterConfigCommand;
+        private RelayCommand? _importCharacterConfigCommand;
         /// <summary>
         /// 导入人物配置
         /// </summary>
-        public DelegateCommand ImportCharacterConfigCommand
+        public RelayCommand ImportCharacterConfigCommand
         {
             get
             {
-                _importCharacterConfigCommand ??= new DelegateCommand(Import);
+                _importCharacterConfigCommand ??= new RelayCommand(Import);
                 return _importCharacterConfigCommand;
             }
         }
 
-        private DelegateCommand? _exportCharacterConfigCommand;
+        private RelayCommand? _exportCharacterConfigCommand;
         /// <summary>
         /// 导出人物配置
         /// </summary>
-        public DelegateCommand ExportCharacterConfigCommand
+        public RelayCommand ExportCharacterConfigCommand
         {
             get
             {
-                _exportCharacterConfigCommand ??= new DelegateCommand(Export);
+                _exportCharacterConfigCommand ??= new RelayCommand(Export);
                 return _exportCharacterConfigCommand;
             }
         }
 
-        private DelegateCommand? _saveCommand;
+        private RelayCommand? _saveCommand;
         /// <summary>
         /// 保存到之前导入或导出的路径
         /// </summary>
-        public DelegateCommand SaveCommand
+        public RelayCommand SaveCommand
         {
             get
             {
-                _saveCommand ??= new DelegateCommand(() => Save());
+                _saveCommand ??= new RelayCommand(() => Save());
                 return _saveCommand;
             }
         }
